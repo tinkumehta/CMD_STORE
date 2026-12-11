@@ -87,10 +87,8 @@ export const uploadMaterialPos = async (req, res) => {
 export const getMaterialPos = async (req, res) => {
   try {
     const { search, page, limit } = req.query;
-    const p = parseInt(page, 10) || 1;
-    const l = parseInt(limit, 10) || 50;
-    const result = await MaterialPo.findAll({ search, page: p, limit: l });
-    res.json({ data: result.data, total: result.total, page: p, limit: l });
+    const result = await MaterialPo.findAll({ search, page, limit });
+    res.json(result);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -98,17 +96,19 @@ export const getMaterialPos = async (req, res) => {
 
 export const getMaterialPoStats = async (req, res) => {
   try {
-    res.json(await MaterialPo.getStats());
+    const { year } = req.query;
+    res.json(await MaterialPo.getStats(year));
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
 
-// Add this export
+// UPDATED: Passes req.query.year to the models
 export const getMaterialPoWorkflowStats = async (req, res) => {
   try {
-    const baseStats = await MaterialPo.getStats();
-    const deliveryStats = await MaterialPo.getDeliveryStats();
+    const { year } = req.query;
+    const baseStats = await MaterialPo.getStats(year);
+    const deliveryStats = await MaterialPo.getDeliveryStats(year);
     res.json({ ...baseStats, ...deliveryStats });
   } catch (error) {
     res.status(500).json({ error: error.message });

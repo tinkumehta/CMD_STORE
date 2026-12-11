@@ -24,7 +24,7 @@ const ChartCard = ({ config, pos }) => {
 
   if (config.comingSoon) {
     return (
-      <div className="bg-white rounded-2xl shadow-sm border border-dashed border-gray-200 p-5 h-60 flex flex-col items-center justify-center">
+      <div className="bg-white rounded-2xl shadow-sm border border-dashed border-gray-700 p-5 h-full flex flex-col items-center justify-center">
         <div className="text-4xl mb-3 opacity-60">{config.icon}</div>
         <h3 className="text-sm font-bold text-black">{config.title}</h3>
         <p className="text-xs text-black mt-1">Coming soon</p>
@@ -47,7 +47,7 @@ const ChartCard = ({ config, pos }) => {
         <div className="bg-[#97cbf5] rounded-2xl shadow-sm border  border-gray-700 overflow-hidden h-full flex flex-col group/flow">
       <div className="bg-[#3787c8] py-3 px-4 text-center items-center justify-center gap-2">
       
-        <h2 className="text-white text-lg text-center  font-bold tracking-wide ">Po Dashboard (CBCMP & KDCMP)</h2>
+        <h2 className="text-white text-Xl text-center  font-bold tracking-wide ">PO DASHBOARD (CBCMP & KDCMP)</h2>
         
        
       {/* Header Box - Proper Bottom Border */}
@@ -96,7 +96,7 @@ const ChartCard = ({ config, pos }) => {
    
       {/* Footer Box - mt-auto pushes it perfectly to the bottom */}
       <button 
-        className="mt-4 mb-5 cursor-pointer w-90 ml-5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1"
+        className="mt-4 mb-5 cursor-pointer w-90 ml-5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full border-2 hover:scale-106 hover:shadow-md text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1"
       >
         View Details →
       </button>

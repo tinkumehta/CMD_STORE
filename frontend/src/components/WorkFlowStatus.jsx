@@ -163,8 +163,8 @@ const WorkFlowStatus = ({ workCases }) => {
 
       {/* HEADER */}
       <div className="bg-[#6b36ce] py-3 px-4 text-center items-center justify-center gap-2">
-        <h2 className="text-white text-center text-lg font-bold tracking-wide">
-          Lead Time to Live PO's
+        <h2 className="text-white text-center text-Xl font-bold tracking-wide">
+          LEAD TIME
         </h2>
       </div>
 
@@ -219,7 +219,7 @@ const WorkFlowStatus = ({ workCases }) => {
                         className="flex items-center justify-center -mt-5"
                       >
                         <ArrowRight
-                          size={21}
+                          size={35}
                           strokeWidth={2.5}
                           className="text-[#be270c]"
                         />
@@ -241,7 +241,7 @@ const WorkFlowStatus = ({ workCases }) => {
                 className="absolute inset-0 w-full h-full pointer-events-none"
               >
 
-                <defs>
+                {/* <defs>
                   <marker
                     id="workflow-arrow"
                     markerWidth="7"
@@ -252,19 +252,19 @@ const WorkFlowStatus = ({ workCases }) => {
                   >
                     <path d="M0,0 L6,3 L0,6" fill="none" stroke="#6425bd" strokeWidth="1.5" />
                   </marker>
-                </defs>
+                </defs> */}
 
                 {/* PR + NIT */}
-                <path d="M50 2 L150 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
-                <path d="M250 2 L150 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                {/* <path d="M50 2 L150 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                <path d="M250 2 L150 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" /> */}
 
                 {/* NIT + BOD */}
-                <path d="M250 2 L350 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
-                <path d="M450 2 L350 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                {/* <path d="M250 2 L350 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                <path d="M450 2 L350 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" /> */}
 
                 {/* BOD + AWARD */}
-                <path d="M450 2 L600 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
-                <path d="M650 2 L550 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                {/* <path d="M450 2 L600 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" />
+                <path d="M650 2 L550 65" stroke="#6425bd" strokeWidth="2.5" fill="none" markerEnd="url(#workflow-arrow)" /> */}
 
               </svg>
 
@@ -284,7 +284,7 @@ const WorkFlowStatus = ({ workCases }) => {
                     >
 
                       <div
-                        className={`relative z-10 min-w-[90px] md:min-w-[105px] px-3 py-2 rounded-full border-2 ${style.bg} ${style.border} ${style.text} ${style.hover} shadow-sm flex items-center justify-center gap-1 hover:scale-105 hover:shadow-md transition-all duration-300`}
+                        className={`relative z-10 min-w-[90px] md:min-w-[105px] px-3 py-2 rounded-full border-2 ${style.bg} ${style.border} ${style.text} ${style.hover} shadow-sm flex items-center justify-center gap-1 hover:scale-120 hover:shadow-md transition-all duration-300`}
                       >
 
                         <span className="text-xl font-extrabold leading-none">

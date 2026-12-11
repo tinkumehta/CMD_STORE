@@ -78,10 +78,8 @@ export const uploadPaymentStatuses = async (req, res) => {
 export const getPaymentStatuses = async (req, res) => {
   try {
     const { search, page, limit } = req.query;
-    const p = parseInt(page, 10) || 1;
-    const l = parseInt(limit, 10) || 50;
-    const result = await PaymentStatus.findAll({ search, page: p, limit: l });
-    res.json({ data: result.data, total: result.total, page: p, limit: l });
+    const result = await PaymentStatus.findAll({ search, page, limit });
+    res.json(result);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -89,17 +87,19 @@ export const getPaymentStatuses = async (req, res) => {
 
 export const getPaymentStatusStats = async (req, res) => {
   try {
-    res.json(await PaymentStatus.getStats());
+    const { year } = req.query;
+    res.json(await PaymentStatus.getStats(year));
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 };
 
-// Add this export
+// UPDATED: Passes req.query.year to the models
 export const getPaymentWorkflowStats = async (req, res) => {
   try {
-    const baseStats = await PaymentStatus.getStats();
-    const breakdown = await PaymentStatus.getPaymentBreakdown();
+    const { year } = req.query;
+    const baseStats = await PaymentStatus.getStats(year);
+    const breakdown = await PaymentStatus.getPaymentBreakdown(year);
     res.json({ ...baseStats, ...breakdown });
   } catch (error) {
     res.status(500).json({ error: error.message });

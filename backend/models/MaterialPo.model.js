@@ -1,46 +1,37 @@
-
+// src/models/MaterialPo.model.js
 import db from '../db.js';
 
+// Helper to get start and end dates from "FY 2023-2024"
+const getFYDateRange = (year) => {
+  if (!year) return null;
+  const parts = year.replace('FY ', '').split('-');
+  if (parts.length !== 2) return null;
+  const startYear = parseInt(parts[0], 10);
+  const endYear = parseInt(parts[1], 10);
+  if (isNaN(startYear) || isNaN(endYear)) return null;
+  return [`${startYear}-04-01`, `${endYear}-03-31`];
+};
+
 const MaterialPo = {
-  // Insert or update records in batches
   insertMany: async (records) => {
-    if (!Array.isArray(records) || records.length === 0) {
-      return 0;
-    }
-
+    if (!Array.isArray(records) || records.length === 0) return 0;
     const chunkSize = 100;
-
     for (let i = 0; i < records.length; i += chunkSize) {
       const chunk = records.slice(i, i + chunkSize);
-
-      await db('material_pos')
-        .insert(chunk)
-        .onConflict(['po_number', 'item_no'])
-        .merge();
+      await db('material_pos').insert(chunk).onConflict(['po_number', 'item_no']).merge();
     }
-
     return records.length;
   },
 
-  // Get material POs with search and pagination
-  findAll: async ({
-    search = '',
-    page = 1,
-    limit = 50,
-  } = {}) => {
+  findAll: async ({ search = '', page = 1, limit = 50 } = {}) => {
     const currentPage = Math.max(1, parseInt(page, 10) || 1);
-    const pageLimit = Math.min(
-      200,
-      Math.max(1, parseInt(limit, 10) || 50)
-    );
-
+    const pageLimit = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
     const offset = (currentPage - 1) * pageLimit;
 
     let query = db('material_pos').select('*');
 
     if (search && String(search).trim()) {
       const s = `%${String(search).trim()}%`;
-
       query = query.where(function () {
         this.where('po_number', 'like', s)
           .orWhere('supplier_name', 'like', s)
@@ -49,31 +40,23 @@ const MaterialPo = {
       });
     }
 
-    // FIX: Remove SELECT * before COUNT
-    const totalResult = await query.clone()
-      .clearSelect()
-      .count({ total: 'id' });
-
+    const totalResult = await query.clone().clearSelect().count({ total: 'id' });
     const total = Number(totalResult[0].total) || 0;
 
-    // Fetch paginated records
-    const data = await query
-      .orderBy('po_date', 'desc')
-      .offset(offset)
-      .limit(pageLimit);
-
-    return {
-      data,
-      total,
-      page: currentPage,
-      limit: pageLimit,
-      totalPages: Math.ceil(total / pageLimit),
-    };
+    const data = await query.orderBy('po_date', 'desc').offset(offset).limit(pageLimit);
+    return { data, total, page: currentPage, limit: pageLimit, totalPages: Math.ceil(total / pageLimit) };
   },
 
-  // Material PO summary statistics
-  getStats: async () => {
-    const [row] = await db('material_pos')
+  // UPDATED: Accepts year parameter
+  getStats: async (year) => {
+    let query = db('material_pos');
+    const dateRange = getFYDateRange(year);
+    
+    if (dateRange) {
+      query = query.whereBetween('po_date', dateRange);
+    }
+
+    const [row] = await query
       .count('id as items')
       .sum('net_order_value as total_value')
       .countDistinct('po_number as pos');
@@ -85,26 +68,30 @@ const MaterialPo = {
     };
   },
 
-  // Delivery statistics grouped by purchase order
-  getDeliveryStats: async () => {
-    const pos = await db('material_pos')
+  // UPDATED: Accepts year parameter
+  getDeliveryStats: async (year) => {
+    let query = db('material_pos')
       .select('po_number')
       .sum('net_order_value as total_value')
       .sum('pending_delivery_value as pending_value')
       .groupBy('po_number');
 
+    const dateRange = getFYDateRange(year);
+    if (dateRange) {
+      query = query.whereBetween('po_date', dateRange);
+    }
+
+    const pos = await query;
+
     const fully_received = { count: 0, value: 0 };
     const partially_received = { count: 0, value: 0 };
     const not_received = { count: 0, value: 0 };
-
     let total_received_value = 0;
     let total_pending_value = 0;
 
     pos.forEach((po) => {
       const total = Number(po.total_value) || 0;
       const pending = Number(po.pending_value) || 0;
-
-      // Avoid negative delivered amounts from invalid pending values
       const delivered = Math.max(0, total - pending);
 
       total_received_value += delivered;
@@ -122,13 +109,7 @@ const MaterialPo = {
       }
     });
 
-    return {
-      fully_received,
-      partially_received,
-      not_received,
-      total_received_value,
-      total_pending_value,
-    };
+    return { fully_received, partially_received, not_received, total_received_value, total_pending_value };
   },
 };
 

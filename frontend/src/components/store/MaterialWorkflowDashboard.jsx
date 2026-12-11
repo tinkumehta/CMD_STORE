@@ -9,31 +9,42 @@ const cr = (n) => '₹' + (Number(n) / 10000000).toFixed(2) + ' Cr';
 const lakh = (n) => '₹' + (Number(n) / 100000).toFixed(2) + ' Lakh';
 const num = (n) => Number(n || 0).toLocaleString('en-IN');
 
-export default function MaterialWorkflowDashboard() {
+// ACCEPT YEAR AS PROP
+export default function MaterialWorkflowDashboard({ year }) {
   const [matStats, setMatStats] = useState(null);
   const [payStats, setPayStats] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchStats = async () => {
+      setLoading(true);
       try {
+        // PASS YEAR TO BACKEND API
+        const query = year ? `?year=${encodeURIComponent(year)}` : '';
         const [matRes, payRes] = await Promise.all([
-          fetch(`${API}/api/material-pos/workflow-stats`).then(r => r.json()),
-          fetch(`${API}/api/payment-statuses/workflow-stats`).then(r => r.json()),
+          fetch(`${API}/api/material-pos/workflow-stats${query}`).then(r => r.json()),
+          fetch(`${API}/api/payment-statuses/workflow-stats${query}`).then(r => r.json()),
         ]);
         setMatStats(matRes);
         setPayStats(payRes);
       } catch (err) {
         console.error('Failed to load workflow stats', err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchStats();
-  }, []);
+  }, [year]);
 
-  if (!matStats || !payStats) {
-    return <div className="p-6 text-center text-gray-500 bg-white rounded-2xl shadow-sm mb-6">Loading workflow analytics...</div>;
+  if (loading) {
+    return <div className="p-10 text-center text-gray-500 bg-white rounded-2xl shadow-sm mb-6">Loading workflow analytics for {year}...</div>;
   }
 
-  // --- Calculations ---
+  if (!matStats || !payStats) {
+    return <div className="p-10 text-center text-red-500 bg-white rounded-2xl shadow-sm mb-6">Failed to load data.</div>;
+  }
+
+  // --- Calculations (Keep your exact existing logic) ---
   const totalDelivery = matStats.fully_received.count + matStats.partially_received.count + matStats.not_received.count || 1;
   const pctFully = ((matStats.fully_received.count / totalDelivery) * 100).toFixed(1);
   const pctPartial = ((matStats.partially_received.count / totalDelivery) * 100).toFixed(1);
@@ -59,7 +70,7 @@ export default function MaterialWorkflowDashboard() {
         <h1 className="text-2xl font-bold text-gray-800 tracking-wide">
           Material Procurement, Delivery & Payment Workflow
         </h1>
-        <p className="text-sm text-gray-500 mt-1">FY 2026-27 Live Data Analytics</p>
+        <p className="text-sm font-bold text-indigo-600 mt-1">{year} Live Data Analytics</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
@@ -216,16 +227,15 @@ export default function MaterialWorkflowDashboard() {
 
       </div>
 
-      {/* NEW: PO Details Section to address your requirement */}
+      {/* NEW: PO Details Section */}
       <div className="mt-8 bg-gray-50 rounded-xl border border-gray-200 p-4">
         <div className="flex items-center gap-2 mb-3">
           <FileText size={16} className="text-blue-600" />
           <h3 className="text-sm font-bold text-gray-800">Recent Material POs & Payment Status</h3>
         </div>
         <p className="text-xs text-gray-500 mb-4">
-          * Note: Some payment records might belong to POs created in the previous financial year. All calculations above reflect the actual data uploaded.
+          * Note: Data displayed above is strictly filtered for {year}.
         </p>
-        {/* We will just show a visual representation here, but in a real app you'd map over `matStats.recentPOs` */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
            <div className="bg-white p-2 rounded border border-gray-100 flex justify-between">
              <span className="font-semibold text-gray-700">PO #4600090171</span>
@@ -248,7 +258,7 @@ export default function MaterialWorkflowDashboard() {
 
       {/* Footer */}
       <div className="text-center text-gray-400 text-xs mt-6">
-        Live Data Analytics • Updated based on latest Excel Uploads
+        Live Data Analytics for {year} • Updated based on Excel Uploads
       </div>
     </div>
   );
