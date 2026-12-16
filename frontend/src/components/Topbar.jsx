@@ -1,75 +1,53 @@
 // src/components/Topbar.jsx
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Menu, Bell, ChevronDown, LogOut, LogIn, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import topbar from '../../public/topbar.jpg';
+import topbar from '../../public/header.png';
 import Latest from '../pages/Links/Latest';
 
-const Topbar = () => {
-  const { user } = useAuth();
+const Topbar = ({ onMenuClick }) => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const name = user?.name || user?.username || user?.email || 'Guest';
+  const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
   return (
     <>
-    <header className="relative w-full overflow-hidden rounded-2xl shadow-lg mb-3">
-      {/* Background Banner Image */}
-      <img
-        src={topbar}
-        alt="Shared Service Site C&M"
-        className="w-full h-40 md:h-44 object-cover"
-      />
+    
 
-      {/* Welcome text overlay (left side) */}
-       <div className="absolute inset-x-0 top-3 md:top-4 pointer-events-none px-6 md:px-10 flex flex-col">
+      {/* ---------- Welcome banner ---------- */}
+      <section className="relative w-full overflow-hidden rounded-2xl border border-[rgba(93,125,232,0.4)] shadow-[0_0_30px_rgba(80,110,255,.3)] mb-4">
+        <img src={topbar} alt="NML Shared Service Site" className="w-full h-40 md:h-44 object-cover" />
+        <div className=" " />
 
-        {/* Welcome Text */}
-        
-        <h1
-          className="text-2xl md:text-4xl font-extrabold tracking-[0.15em] text-white drop-shadow-lg"
-          style={{
-            fontFamily: "'IBM Plex Sans', sans-serif",
-            textShadow: '0 3px 10px rgba(0,0,0,0.7)',
-          }}
-        >
-          WELCOME
-        </h1>
-        
-
-        {/* Main Heading */}
-        <h2
-          className="text-2xl md:text-2xl font-bold uppercase tracking-[0.08em] drop-shadow-lg mt-2"
-          style={{
-            fontFamily: "Cursive",
-            color: '#FFFFFF',
-            textShadow: '0 2px 8px rgba(0,0,0,0.5)',
-          }}
-        >
-          Shared Service Site C&M
-        </h2>
-
-        {/* Department Names */}
-        <h3
-          className="text-[11px] md:text-xl font-semibold uppercase tracking-[0.5em] mt-2"
-          style={{
-            fontFamily: "'IBM Plex Sans', sans-serif",
-            color: '#f3c634',
-            textShadow: '0 1px 4px rgba(0,0,0,0.6)',
-          }}
-        >
-          CBCMP &amp; KDCMP
-        </h3>
-
-      </div>
-
-      {/* NML Logo (top-right) */}
-      <div className="absolute top-20 right-4 md:right-2 z-10 flex items-center gap-3">
-        <div className="rounded-lg px-4 py-2 flex items-center justify-center">
-          <img
-            src="./nml-logo.png"
-            alt="NML Logo"
-            className="h-20 md:h-20 w-50 object-contain drop-shadow-md "
-          />
+        <div className="absolute inset-0 px-6 md:px-10 flex flex-col justify-center">
+          <p className="italic text-2xl md:text-3xl text-white font-semibold" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            Welcome to
+          </p>
+          <h2 className="text-xl md:text-3xl font-extrabold text-white leading-tight">
+            NML <span className="text-[#38bdf8]">Shared Service Site C&M</span>
+          </h2>
+          <p className="mt-1 flex items-center gap-2 text-sm md:text-base font-semibold text-blue-100">
+            <Users size={18} className="text-cyan-300" /> CBCMP & KDCMP
+          </p>
         </div>
-      </div>
-    </header>
-    <Latest/>
+
+       
+
+        {/* Optional: your NML logo */}
+        <img src="./nml-logo.png" alt="NML" className="hidden lg:block absolute right-4 bottom-2 h-18 mr-9  object-contain mb-20 drop-shadow-md" />
+     
+       <div className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-right pointer-events-none">
+          <p className="italic font-semibold text-3xl text-white drop-shadow-lg leading-tight mr-5 mt-13 ">
+            Building Together
+          </p>
+        </div>
+         </section>
+
+      <Latest />
     </>
   );
 };
