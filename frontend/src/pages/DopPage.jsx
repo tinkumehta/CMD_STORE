@@ -8,8 +8,8 @@ const documents = [
     description: 'NTPC Delegation of Powers Manual 2026',
     file: '/NTPC-DOP.pdf', // Ensure this file is in your public folder
     theme: 'blue',
-    bg: 'bg-blue-50',
-    text: 'text-blue-600',
+    bg: 'bg-blue-200',
+    text: 'text-blue-800',
     hoverBg: 'group-hover:bg-blue-600',
     border: 'border-blue-100',
     btnHover: 'hover:bg-blue-600',
@@ -20,8 +20,8 @@ const documents = [
     description: 'NML Revised Delegation of Powers (Office Order 03/2026-2027)',
     file: '/NML-DOP.pdf', // Ensure this file is in your public folder
     theme: 'emerald',
-    bg: 'bg-emerald-50',
-    text: 'text-emerald-600',
+    bg: 'bg-emerald-200',
+    text: 'text-emerald-800',
     hoverBg: 'group-hover:bg-emerald-600',
     border: 'border-emerald-100',
     btnHover: 'hover:bg-emerald-600',
@@ -30,7 +30,7 @@ const documents = [
 
 const DopPage = () => {
   return (
-    <div className="min-h-screen bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2] ">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%) ">
       <div className="max-w-[1600px] mx-auto px-4 py-5">
 
         {/* Breadcrumb */}
@@ -42,10 +42,10 @@ const DopPage = () => {
         
         {/* Page Header */}
         <div className="max-w-[1600px] mx-auto px-10 py-5">
-        <div className="bg-white rounded-[20px] p-19 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-100">
+        
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Delegation of Powers (DOP)</h1>
-          <p className="mt-3 text-lg text-gray-500 max-w-2xl mx-auto">
+          <h1 className="text-4xl font-extrabold text-white tracking-tight">Delegation of Powers (DOP)</h1>
+          <p className="mt-3 text-sm text-gray-300 max-w-2xl mx-auto">
             Access the official Delegation of Powers manuals for NTPC and NML. You can view the document online or download it for offline reference.
           </p>
         </div>
@@ -68,8 +68,8 @@ const DopPage = () => {
               </div>
               
               {/* Text */}
-              <h2 className={`text-2xl font-bold text-gray-800 mb-2 group-hover:${doc.text.replace('text', 'text')} transition-colors`}>{doc.title}</h2>
-              <p className="text-sm text-gray-500 mb-8">{doc.description}</p>
+              <h2 className={`text-3xl font-bold text-gray-900 mb-2 group-hover:${doc.text.replace('text', 'text')} transition-colors`}>{doc.title}</h2>
+              <p className="text-sm text-gray-900 mb-8">{doc.description}</p>
               
               {/* Action Buttons */}
               <div className="mt-auto flex w-full gap-3">
@@ -78,7 +78,7 @@ const DopPage = () => {
                   href={doc.file} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className={`flex-1 px-4 py-2.5 bg-gray-50 text-gray-700 text-sm font-semibold rounded-lg border border-gray-200 ${doc.btnHover} hover:text-white hover:border-transparent transition-all duration-200 flex items-center justify-center gap-2`}
+                  className={`flex-1 px-4 py-2.5 bg-white text-gray-900 text-sm font-semibold rounded-lg border border-gray-600 ${doc.btnHover} hover:text-white hover:border-transparent transition-all duration-200 flex items-center justify-center gap-2`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                   View
@@ -88,7 +88,7 @@ const DopPage = () => {
                 <a 
                   href={doc.file} 
                   download={`${doc.title.replace(' ', '-')}.pdf`}
-                  className={`flex-1 px-4 py-2.5 bg-gray-50 text-gray-700 text-sm font-semibold rounded-lg border border-gray-200 ${doc.btnHover} hover:text-white hover:border-transparent transition-all duration-200 flex items-center justify-center gap-2`}
+                  className={`flex-1 px-4 py-2.5 bg-white text-gray-900 text-sm font-semibold rounded-lg border border-gray-600 ${doc.btnHover} hover:text-white hover:border-transparent transition-all duration-200 flex items-center justify-center gap-2`}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                   Download
@@ -99,11 +99,11 @@ const DopPage = () => {
         </div>
 
         {/* Help Note */}
-        <div className="mt-12 text-center text-sm text-gray-400">
+        <div className="mt-12 text-center text-sm text-gray-100">
           <p>If the document does not open, please ensure the PDF files are placed in the <code>public</code> folder.</p>
         </div>
 
-      </div>
+      
     </div>
     </div>
     </div>

@@ -63,7 +63,7 @@ export default function MaterialWorkflowDashboard({ year }) {
   const circumference = 2 * Math.PI * radius;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <div className=" rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
       
       {/* Header */}
       <div className="text-center mb-8 border-b border-gray-100 pb-4">

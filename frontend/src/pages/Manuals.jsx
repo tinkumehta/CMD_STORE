@@ -6,7 +6,7 @@ const MANUALS = [
     description: 'NTPC Contract & Materials Purchase Manual 2018',
     file: '/Purchase_Manual_2018.pdf',
     theme: 'blue',
-    bg: 'bg-blue-50',
+    bg: 'bg-blue-200',
     text: 'text-blue-600',
     hoverBg: 'group-hover:bg-blue-600',
     border: 'border-blue-100',
@@ -18,7 +18,7 @@ const MANUALS = [
     description: 'NTPC Stores Manual 2018 — Inventory & Storage Procedures',
     file: '/Stores_Manual_2018.pdf',
     theme: 'emerald',
-    bg: 'bg-emerald-50',
+    bg: 'bg-emerald-200',
     text: 'text-emerald-600',
     hoverBg: 'group-hover:bg-emerald-600',
     border: 'border-emerald-100',
@@ -28,7 +28,7 @@ const MANUALS = [
 
 const Manuals = () => {
   return (
-    <div className="min-h-screen bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2]">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%)">
       <div className="max-w-[1600px] mx-auto px-4 py-5">
 
         {/* Breadcrumb */}
@@ -40,14 +40,14 @@ const Manuals = () => {
 
         {/* Main card */}
         <div className="max-w-[1600px] mx-auto px-10 py-10">
-        <div className="bg-white rounded-[20px] p-19 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-100">
+        <div >
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Manuals & Standards</h1>
-          <p className="mt-3 text-lg text-gray-500 max-w-2xl mx-auto">Reference manuals and standard documents</p>
+          <h1 className="text-4xl font-extrabold text-gray-100 tracking-tight">Manuals & Standards</h1>
+          <p className="mt-3 text-lg text-gray-200 max-w-2xl mx-auto">Reference manuals and standard documents</p>
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 w-290 h-30">
             {MANUALS.map((item) => (
               <div
                 key={item.id}
@@ -76,8 +76,8 @@ const Manuals = () => {
 
                 {/* Text */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-gray-800">{item.title}</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-2">{item.description}</p>
+                  <p className="text-xl font-bold text-gray-900">{item.title}</p>
+                  <p className="text-[12px] text-gray-700 mt-0.5 line-clamp-2">{item.description}</p>
                 </div>
 
                 {/* View button */}

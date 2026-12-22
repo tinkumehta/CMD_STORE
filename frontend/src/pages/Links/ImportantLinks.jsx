@@ -124,7 +124,7 @@ const LogoImage = ({ src, title, gradient }) => {
       p-[2px] shrink-0 shadow-md group-hover:scale-105
       group-hover:rotate-2 transition-all duration-300`}
     >
-      <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center p-2 overflow-hidden">
+      <div className="w-full h-full rounded-[14px] bg-grey flex items-center justify-center p-2 overflow-hidden">
         {!error ? (
           <img
             src={src}
@@ -144,7 +144,7 @@ const LogoImage = ({ src, title, gradient }) => {
 
 const ImportantLinks = () => {
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-[#F4F6FC] via-[#F8F3F0] to-[#EDF2FA]">
+    <div className="min-h-screen relative overflow-hidden bg- linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%)">
 
       {/* Background Decorations */}
       <div className="absolute -top-40 -right-32 w-[450px] h-[450px] bg-blue-300/20 rounded-full blur-[100px] pointer-events-none" />
@@ -173,12 +173,12 @@ const ImportantLinks = () => {
             <div className="w-1.5 h-9 rounded-full bg-gradient-to-b from-blue-600 to-cyan-400" />
 
             <h2 className="text-2xl sm:text-3xl font-extrabold
-              tracking-tight text-slate-800">
+              tracking-tight text-white">
               Important Links
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-500 ml-5">
+          <p className="text-sm sm:text-base text-white ml-5">
             Quick access to important NTPC and NML portals.
           </p>
         </div>
@@ -193,7 +193,7 @@ const ImportantLinks = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${item.title}`}
-              className="group relative bg-white/90 backdrop-blur-md
+              className="group relative bg-white backdrop-blur-md
                 rounded-2xl p-5 sm:p-6
                 border border-slate-200/80
                 shadow-[0_4px_20px_rgba(15,23,42,0.04)]
@@ -227,14 +227,14 @@ const ImportantLinks = () => {
                 <div className="flex-1 min-w-0 pt-1">
 
                   <h3 className="text-lg sm:text-xl font-bold
-                    font-['Poppins'] text-slate-800
+                    font-style: italic text-black
                     leading-snug tracking-tight
-                    group-hover:text-blue-800 transition-colors duration-300">
+                    group-hover:text-blue-900 transition-colors duration-300">
 
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-[13px] text-slate-500
+                  <p className="text-xs sm:text-[13px] text-black
                     mt-2 leading-relaxed line-clamp-2">
                     {item.description}
                   </p>
@@ -244,7 +244,7 @@ const ImportantLinks = () => {
                 {/* Arrow */}
                 <div className="w-8 h-8 rounded-full bg-slate-100
                   flex items-center justify-center shrink-0
-                  group-hover:bg-slate-900 transition-all duration-300">
+                  group-hover:bg-slate-500 transition-all duration-300">
 
                   <svg
                     className="w-4 h-4 text-slate-600
@@ -270,7 +270,7 @@ const ImportantLinks = () => {
                 flex items-center justify-between gap-2">
 
                 <span className="text-[10px] sm:text-[11px]
-                  font-semibold text-slate-400 uppercase
+                  font-semibold text-slate-900 uppercase
                   tracking-[1.2px]">
                   Quick Access Portal
                 </span>
@@ -278,7 +278,7 @@ const ImportantLinks = () => {
                 <span className={`inline-flex items-center gap-2
                   px-4 py-2 rounded-full ${item.bg} ${item.text}
                   text-xs font-bold
-                  group-hover:bg-slate-900 group-hover:text-white
+                  group-hover:bg-slate-500 group-hover:text-white
                   transition-all duration-300`}>
 
                   Visit Portal
@@ -309,7 +309,7 @@ const ImportantLinks = () => {
         {/* Bottom Footer */}
         <div className="mt-10 flex flex-col sm:flex-row
           items-center justify-center gap-2 text-center
-          text-[11px] sm:text-xs text-slate-500">
+          text-[11px] sm:text-xs text-white">
 
           <svg
             className="w-4 h-4 text-blue-500 shrink-0"

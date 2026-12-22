@@ -107,12 +107,12 @@ export default function UploadMaterialData() {
     <div className="max-w-4xl mx-auto py-10 px-4">
       <button 
         onClick={() => navigate('/')}
-        className="mb-6 flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-blue-600 transition"
+        className="mb-6 flex items-center gap-2 text-sm font-bold text-gray-100 hover:text-blue-200 transition"
       >
         <ArrowLeft size={16} /> Back to Dashboard
       </button>
 
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Data Management</h1>
+      {/* <h1 className="text-2xl font-bold text-gray-100 mb-6">Data Management</h1> */}
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {renderUploadCard(

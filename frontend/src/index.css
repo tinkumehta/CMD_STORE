@@ -381,6 +381,7 @@ html::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #3b5bdb, #7c
 /* =====================================================================
    ACCESSIBILITY — turn motion off for people who ask for it
    ===================================================================== */
+   
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

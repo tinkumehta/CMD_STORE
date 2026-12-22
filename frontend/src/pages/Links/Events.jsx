@@ -184,7 +184,7 @@ function Event() {
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + EVENTS.length) % EVENTS.length);
 
   return (
-    <div className="w-full bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2] relative overflow-hidden min-h-screen">
+    <div className="w-full bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%) relative overflow-hidden min-h-screen">
       
       <div id="events-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         
@@ -305,7 +305,7 @@ function Event() {
             {/* 2. EVENT CARDS GRID */}
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <h2 className="text-2xl font-bold text-slate-800">All Events</h2>
+                <h2 className="text-2xl font-bold text-slate-100">All Events</h2>
                 <div className="h-px bg-slate-300 flex-1"></div>
               </div>
 

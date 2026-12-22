@@ -6,7 +6,7 @@ const LINKS_DATA = [
     description: 'Official KDCMP website — procurement information & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/bcmp',
     theme: 'blue',
-    bg: 'bg-blue-50',
+    bg: 'bg-blue-200',
     text: 'text-blue-600',
     hoverBg: 'group-hover:bg-blue-600',
     border: 'border-blue-100',
@@ -18,7 +18,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/cbcmp',
     theme: 'emerald',
-    bg: 'bg-emerald-50',
+    bg: 'bg-emerald-200',
     text: 'text-emerald-600',
     hoverBg: 'group-hover:bg-emerald-600',
     border: 'border-emerald-100',
@@ -30,7 +30,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/dcmp',
     theme: 'red',
-    bg: 'bg-red-50',
+    bg: 'bg-red-200',
     text: 'text-red-600',
     hoverBg: 'group-hover:bg-red-600',
     border: 'border-red-100',
@@ -42,7 +42,7 @@ const LINKS_DATA = [
     description: 'Official KDCMP website — procurement information & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/kcmp',
     theme: 'yellow',
-    bg: 'bg-yellow-50',
+    bg: 'bg-yellow-200',
     text: 'text-yellow-600',
     hoverBg: 'group-hover:bg-yellow-600',
     border: 'border-yellow-100',
@@ -54,7 +54,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/CMHQ',
     theme: 'purple',
-    bg: 'bg-purple-50',
+    bg: 'bg-purple-200',
     text: 'text-purple-600',
     hoverBg: 'group-hover:bg-purple-600',
     border: 'border-purple-100',
@@ -66,7 +66,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/ndecmp',
     theme: 'red',
-    bg: 'bg-red-50',
+    bg: 'bg-red-200',
     text: 'text-red-600',
     hoverBg: 'group-hover:bg-red-600',
     border: 'border-red-100',
@@ -78,7 +78,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/pcmp',
     theme: 'orange',
-    bg: 'bg-orange-50',
+    bg: 'bg-orange-200',
     text: 'text-orange-600',
     hoverBg: 'group-hover:bg-orange-600',
     border: 'border-orange-100',
@@ -90,7 +90,7 @@ const LINKS_DATA = [
     description: 'NML official portal — mining operations & updates',
     url: 'https://Sangam.ntpc.co.in/V2/Sites/tpcmp',
     theme: 'pink',
-    bg: 'bg-pink-50',
+    bg: 'bg-pink-200',
     text: 'text-pink-600',
     hoverBg: 'group-hover:bg-pink-600',
     border: 'border-pink-100',
@@ -101,7 +101,7 @@ const LINKS_DATA = [
 
 const CoalMiningLinks = () => {
   return (
-    <div className="min-h-screen bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2]">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%)">
       <div className="max-w-[1600px] mx-auto px-4 py-5">
 
         {/* Breadcrumb */}
@@ -112,9 +112,9 @@ const CoalMiningLinks = () => {
         </div>
 
         {/* Main card */}
-        <div className="bg-white rounded-[20px] p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-100">
-          <h1 className="text-2xl font-bold text-gray-800 mb-1">Coal Mining Links</h1>
-          <p className="text-xs text-gray-500 mb-6">Quick access to frequently used portals</p>
+        <div >
+          <h1 className="text-3xl font-bold text-gray-100 mb-1">Coal Mining Links</h1>
+          <p className="text-xs text-gray-200 mb-6">Quick access to frequently used portals</p>
 
           {/* Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -144,8 +144,8 @@ const CoalMiningLinks = () => {
 
                 {/* Text */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-gray-800">{item.title}</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-2">{item.description}</p>
+                  <p className="text-xl font-bold text-gray-800">{item.title}</p>
+                  <p className="text-[11px] text-gray-900 mt-0.5 line-clamp-2">{item.description}</p>
                 </div>
 
                 {/* Visit button */}

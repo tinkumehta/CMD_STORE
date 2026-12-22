@@ -1,6 +1,6 @@
 // src/pages/Dashboard.jsx
 import { useEffect, useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link , useNavigate} from 'react-router-dom';
 import { ShoppingCart, IndianRupee, Clock, Briefcase, Activity } from 'lucide-react';
 import { poApi, workApi } from '../api/poApi';
 import ChartCard from '../components/PieChart/Analysis_Cards/ChartCard';
@@ -8,6 +8,7 @@ import { CHART_CONFIGS, getPlantGroup } from '../config/charts';
 import KpiCard from '../components/Cards/KpiCard';
 import WorkFlowStatus from '../components/WorkFlowStatus';
 import EditPOModal from '../components/PieChart/Analysis_Cards/EditPOModal';
+import { useAuth } from '../context/AuthContext';
 import WorkflowSummaryCard from '../components/store/WorkflowSummaryCard';
 
 // Converts large numbers into Crores and Lakhs
@@ -31,12 +32,13 @@ const Dashboard = () => {
   const [allPos, setAllPos] = useState([]);
   const [search] = useState('');
   const [editingPO, setEditingPO] = useState(null);
-
+const { user, logout } = useAuth();
   const [workCases, setWorkCases] = useState([]);
   const [workLoading, setWorkLoading] = useState(true);
   const [workSearch, setWorkSearch] = useState('');
   const [workPage, setWorkPage] = useState(1);
   const workLimit = 10;
+  const navigate = useNavigate();
 
   // ---------- Main PO data ----------
   const fetchData = async () => {
@@ -123,6 +125,37 @@ const Dashboard = () => {
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 pb-4">
+      {/* ======== LOGIN ==== */}
+              <div className="mb-5 flex justify-end mt-3">
+          {user ? (
+            <button
+              onClick={() => {
+                logout();
+                navigate('/login');
+              }}
+              className="group inline-flex items-center gap-2 bg-gradient-to-
+               from-red-600 to-rose-600 hover:from-rose-
+                hover:to-red-600 text-white px-5 py-2.5
+                rounded-xl shadow-md hover:shadow-lg
+                 transition-all duration-300"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span className="text-sm font-bold text-white">Logout</span>
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="group inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-indigo-600 hover:to-blue-600 text-white px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+              </svg>
+              <span className="text-sm font-bold">Login</span>
+            </Link>
+          )}
+        </div>
       {/* ===== KPI ROW ===== */}
      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5 mt-5">
         <KpiCard
@@ -169,7 +202,7 @@ const Dashboard = () => {
      
 
       {/* ===== LIVE WORK STATUS ===== */}
-      <div className="nm-glass overflow-hidden flex flex-col mb-5">
+      <div className=" overflow-hidden flex flex-col mb-5">
         <div className="p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
           <h2 className="flex items-center gap-2 text-lg font-bold text-white">
             <Activity size={20} className="text-sky-300" />

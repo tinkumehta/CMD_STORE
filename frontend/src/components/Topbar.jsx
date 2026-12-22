@@ -24,14 +24,14 @@ const Topbar = ({ onMenuClick }) => {
         <div className=" " />
 
         <div className="absolute inset-0 px-6 md:px-10 flex flex-col justify-center">
-          <p className="italic text-2xl md:text-3xl text-white font-semibold" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          <p className="italic  md:text-2xl text-white font-semibold" style={{ fontFamily: "'Poppins', sans-serif" }}>
             Welcome to
           </p>
           <h2 className="text-xl md:text-3xl font-extrabold text-white leading-tight">
             NML <span className="text-[#38bdf8]">Shared Service Site C&M</span>
           </h2>
-          <p className="mt-1 flex items-center gap-2 text-sm md:text-base font-semibold text-blue-100">
-            <Users size={18} className="text-cyan-300" /> CBCMP & KDCMP
+          <p className="mt-1 flex items-center gap-2 md:text-xl  font-bold text-blue-100">
+            <Users size={18} className="text-cyan-300 " /> CBCMP & KDCMP
           </p>
         </div>
 

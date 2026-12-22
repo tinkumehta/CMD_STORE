@@ -64,7 +64,7 @@ const LINKS_DATA = [
 
 const ExternalLinks = () => {
   return (
-    <div className="min-h-screen bg-linear-to-r from-[#e2c5a7] via-[#ae8989] to-[#c29fd7] relative overflow-hidden">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%) relative overflow-hidden">
       {/* Decorative background blobs */}
       <div className="absolute -top-32 -right-32 w-[400px] h-[400px] bg-blue-300/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/3 -left-32 w-[350px] h-[350px] bg-pink-300/30 rounded-full blur-3xl pointer-events-none" />
@@ -110,16 +110,16 @@ const ExternalLinks = () => {
 
                 {/* Text */}
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold text-gray-800 leading-tight group-hover:text-gray-900 transition-colors">
+                  <h3 className="text-xl font-bold text-black leading-tight group-hover:text-blue-800 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-gray-500 mt-1 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] text-gray-900 mt-1 leading-relaxed line-clamp-2">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Arrow indicator */}
-                <div className="shrink-0 w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-gray-900 transition-colors">
+                <div className="shrink-0 w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-gray-500 transition-colors">
                   <svg
                     className="w-4 h-4 text-gray-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                     fill="none"
@@ -132,8 +132,8 @@ const ExternalLinks = () => {
               </div>
 
               {/* Footer strip */}
-              <div className="relative mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
+              <div className="relative mt-5 pt-4 border-t border-gray-400 flex items-center justify-between">
+                <span className="text-[10px] font-semibold text-gray-900 uppercase tracking-wider">
                   Click to open portal
                 </span>
                 <span
