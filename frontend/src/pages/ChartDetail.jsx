@@ -166,7 +166,7 @@ const ChartDetail = () => {
   }
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 py-6 min-h-screen bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2]">
+    <div className="max-w-[1400px] mx-auto px-4 py-6 min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%)">
       {/* Header */}
       <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
         <div>
@@ -192,7 +192,7 @@ const ChartDetail = () => {
 
       {/* NEW: Fiscal Year Filter Buttons */}
       <div className="flex flex-wrap items-center gap-2 mb-6">
-        <span className="text-xs font-bold text-gray-600 mr-2">Filter by Fiscal Year:</span>
+        <span className="text-s font-bold text-gray-100 mr-2">Filter by Fiscal Year:</span>
         {availableFYs.map((fy) => (
           <button
             key={fy}

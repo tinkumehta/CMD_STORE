@@ -67,10 +67,10 @@ export default function MaterialWorkflowDashboard({ year }) {
       
       {/* Header */}
       <div className="text-center mb-8 border-b border-gray-100 pb-4">
-        <h1 className="text-2xl font-bold text-gray-800 tracking-wide">
+        <h1 className="text-2xl font-bold text-white tracking-wide">
           Material Procurement, Delivery & Payment Workflow
         </h1>
-        <p className="text-sm font-bold text-indigo-600 mt-1">{year} Live Data Analytics</p>
+        <p className="text-sm font-bold text-indigo-100 mt-1">{year} Live Data Analytics</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">

@@ -5,6 +5,7 @@ import { Menu, Bell, ChevronDown, LogOut, LogIn, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import topbar from '../../public/header.png';
 import Latest from '../pages/Links/Latest';
+import Music from './Music';
 
 const Topbar = ({ onMenuClick }) => {
   const { user, logout } = useAuth();
@@ -40,12 +41,15 @@ const Topbar = ({ onMenuClick }) => {
         {/* Optional: your NML logo */}
         <img src="./nml-logo.png" alt="NML" className="hidden lg:block absolute right-4 bottom-2 h-18 mr-9  object-contain mb-20 drop-shadow-md" />
      
-       <div className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-right pointer-events-none">
+        {/* Building Together + music button */}
+        <div className="hidden md:flex items-center gap-3 absolute right-8 top-1/2 -translate-y-1/2 pointer-events-none">
+          
           <p className="italic font-semibold text-3xl text-white drop-shadow-lg leading-tight mr-5 mt-13 ">
             Building Together
           </p>
+          <Music className="mt-13" />
         </div>
-         </section>
+      </section>
 
       <Latest />
     </>

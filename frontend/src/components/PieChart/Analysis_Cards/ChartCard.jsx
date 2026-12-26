@@ -43,7 +43,7 @@ const ChartCard = ({ config, pos }) => {
 
   if (config.comingSoon) {
     return (
-      <div className="nm-glass border-dashed p-5 h-full flex flex-col items-center justify-center">
+      <div className="nm-glass border-dashed  p-5 h-full flex flex-col items-center justify-center">
         <div className="text-4xl mb-3 opacity-60">{config.icon}</div>
         <h3 className="text-sm font-bold text-white">{config.title}</h3>
         <p className="text-xs text-blue-200 mt-1">Coming soon</p>

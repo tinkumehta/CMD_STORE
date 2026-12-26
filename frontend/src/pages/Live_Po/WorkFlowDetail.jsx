@@ -128,7 +128,7 @@ const WorkFlowDetail = () => {
   }, [workCases, step, search]);
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] py-6 px-4">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%) py-6 px-4">
       <div className="max-w-[1400px] mx-auto">
         
         {/* Header */}
@@ -141,13 +141,13 @@ const WorkFlowDetail = () => {
               <ArrowLeft size={20} className="text-gray-600" />
             </button>
             <div>
-              <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-gray-100 flex items-center gap-2">
                 <span className={`w-10 h-10 rounded-xl ${stepConfig.color} text-white flex items-center justify-center shadow-md`}>
                   {stepConfig.icon}
                 </span>
                 {stepConfig.title}
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-gray-100 mt-1">
                 Showing {filteredData.length} Purchase Orders that make up this average.
               </p>
             </div>

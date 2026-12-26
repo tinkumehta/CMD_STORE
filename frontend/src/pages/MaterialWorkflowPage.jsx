@@ -12,7 +12,7 @@ const MaterialWorkflowPage = () => {
   const financialYears = ['FY 2023-2024', 'FY 2024-2025', 'FY 2025-2026', 'FY 2026-2027'];
 
   return (
-    <div className="min-h-screen bg-linear-to-r from-[#EDE0D3] via-[#F0C9C9] to-[#EBDFF2]">
+    <div className="min-h-screen bg-linear-gradient(135deg, #041444 0%, #0C245C 40%, #1C3474 70%, #04143C 100%)">
       <div className="max-w-[1600px] mx-auto px-4 py-5">
         
         {/* Header with Back Button (Your exact CSS) */}
@@ -24,8 +24,8 @@ const MaterialWorkflowPage = () => {
             <ArrowLeft size={20} className="text-gray-600" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Material Workflow Analytics</h1>
-            <p className="text-sm text-gray-500">Detailed breakdown of PO Origination, Delivery, and Payments</p>
+            <h1 className="text-2xl font-bold text-white">Material Workflow Analytics</h1>
+            <p className="text-sm text-gray-100">Detailed breakdown of PO Origination, Delivery, and Payments</p>
           </div>
         </div>
 
@@ -55,7 +55,7 @@ const MaterialWorkflowPage = () => {
         ) : (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 flex flex-col items-center justify-center text-gray-500 min-h-[400px]">
             <Calendar size={48} className="text-gray-300 mb-4" />
-            <h3 className="text-lg font-bold text-gray-700">Please select a Financial Year</h3>
+            <h3 className="text-lg font-bold text-gray-100">Please select a Financial Year</h3>
             <p className="text-sm">Choose a year from the buttons above to load the workflow data.</p>
           </div>
         )}
