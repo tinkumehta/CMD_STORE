@@ -101,35 +101,44 @@ CREATE TABLE work_cases (
 ); 
 
 -- 1. Material PO Master Table (Only 10 essential columns)
-CREATE TABLE material_pos (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    po_number VARCHAR(20) NOT NULL,
-    item_no INT NOT NULL,
-    plant VARCHAR(20),
-    material_code VARCHAR(50),
-    short_text TEXT,
-    po_date DATE,
-    supplier_name VARCHAR(255),
-    order_qty DECIMAL(12, 2) DEFAULT 0,
-    net_order_value DECIMAL(15, 2) DEFAULT 0,
-    pending_delivery_value DECIMAL(15, 2) DEFAULT 0,
-    pending_invoice_value DECIMAL(15, 2) DEFAULT 0,
-    UNIQUE KEY unique_po_item (po_number, item_no),
-    INDEX idx_mat_po (po_number),
-    INDEX idx_mat_date (po_date)
+CREATE TABLE IF NOT EXISTS recon_uploads (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  payment_file VARCHAR(255) NOT NULL,
+  po_file VARCHAR(255) NULL,
+  uploaded_by INT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS recon_invoices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  upload_id INT NOT NULL,
+  stage ENUM('completed','inbox_pending','pending_approval') NOT NULL,
+  po_number VARCHAR(20) NOT NULL,
+  supplier_code VARCHAR(20) NULL,
+  supplier_name VARCHAR(150) NULL,
+  reference VARCHAR(60) NULL,
+  amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+  capex_opex VARCHAR(10) NULL,
+  document_no VARCHAR(30) NULL,
+  current_role_name VARCHAR(40) NULL,
+  posting_date DATE NULL,
+  document_date DATE NULL,
+  INDEX (upload_id, po_number),
+  FOREIGN KEY (upload_id) REFERENCES recon_uploads(id) ON DELETE CASCADE
 );
 
--- 2. Payment Status Table (Only 9 essential columns)
-CREATE TABLE payment_statuses (
-    document_number VARCHAR(30) PRIMARY KEY,
-    po_number VARCHAR(20) NOT NULL,
-    po_document_date DATE,
-    vendor_name VARCHAR(255),
-    invoice_reference VARCHAR(100),
-    gross_invoice_amount DECIMAL(15, 2) DEFAULT 0,
-    document_status VARCHAR(50), -- 'Blocked' = Officially Completed
-    posting_date DATE,
-    fiscal_year INT,
-    INDEX idx_pay_po (po_number),
-    INDEX idx_pay_post_date (posting_date)
+CREATE TABLE IF NOT EXISTS recon_po_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  upload_id INT NOT NULL,
+  po_number VARCHAR(20) NOT NULL,
+  item_no INT NULL,
+  material VARCHAR(30) NULL,
+  description VARCHAR(255) NULL,
+  supplier_name VARCHAR(150) NULL,
+  document_date DATE NULL,
+  gst_rate DECIMAL(5,4) NOT NULL DEFAULT 0,
+  grand_total DECIMAL(15,2) NOT NULL DEFAULT 0,
+  undelivered_value DECIMAL(15,2) NOT NULL DEFAULT 0,
+  INDEX (upload_id, po_number),
+  FOREIGN KEY (upload_id) REFERENCES recon_uploads(id) ON DELETE CASCADE
 );

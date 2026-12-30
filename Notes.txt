@@ -1,3 +1,12 @@
 add BID / OTHER HIGHILITS
             |----> PO, achivements
             |----> Payment
+
+
+
+Plant	Financial year	Entries	    Invoice amount
+2401 CBCMP	2025-26	        26	    ₹2,77,99,717
+2401 CBCMP	2026-27	        39	    ₹1,91,21,557
+2404 KDCMP	2025-26	        28	    ₹1,20,45,180
+2404 KDCMP	2026-27	        78	    ₹9,28,74,829
+Total		                 171	₹15,18,41,283

@@ -24,7 +24,7 @@ const MENU = [
 const ADMIN_MENU = [
   { name: 'Admin Upload', path: '/upload', icon: Upload },
   { name: 'Upload Work Status', path: '/upload-work-status', icon: Upload },
-  { name: 'Upload Material Data', path: '/upload-material-data', icon: Database },
+  { name: 'Upload Payment Data', path: '/upload-reconciliation', icon: Database },
 ];
 
 const linkClass = ({ isActive }) =>

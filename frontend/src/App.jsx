@@ -20,8 +20,9 @@ import CoalMiningLinks from './pages/Links/CoalMiningLinks';
 import ChartDetail from './pages/ChartDetail';
 import LiveWorkStatus from './pages/Live_Po/LiveWorkStatus';
 import UploadWorkStatus from './pages/Upload/UploadWorkStatus';
-import UploadMaterialData from './pages/Upload/UploadMaterialData';
-import MaterialWorkflowPage from './pages/MaterialWorkflowPage';
+import ReconciliationDetail from './pages/Reconciliation/ReconciliationDetail';
+import UploadReconciliation from './pages/Upload/UploadReconciliation';
+
 
 const App = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -52,10 +53,11 @@ const App = () => {
               <Route path="/coal-mining-links" element={<CoalMiningLinks />} />
               <Route path="/events" element={<Event />} />
               <Route path="/work-flow/:step" element={<WorkFlowDetail />} />
-              <Route path="/material-workflow" element={<MaterialWorkflowPage />} />
+              <Route path="/reconciliation" element={<ReconciliationDetail />} />
+
               <Route element={<ProtectedRoute />}>
                 <Route path="/upload" element={<UploadPage />} />
-                <Route path="/upload-material-data" element={<UploadMaterialData />} />
+                <Route path="/upload-reconciliation" element={<UploadReconciliation />} />
                 <Route path="/upload-work-status" element={<UploadWorkStatus />} />
               </Route>
             </Routes>

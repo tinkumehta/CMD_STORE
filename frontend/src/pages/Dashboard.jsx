@@ -6,10 +6,10 @@ import { poApi, workApi } from '../api/poApi';
 import ChartCard from '../components/PieChart/Analysis_Cards/ChartCard';
 import { CHART_CONFIGS, getPlantGroup } from '../config/charts';
 import KpiCard from '../components/Cards/KpiCard';
-import WorkFlowStatus from '../components/WorkFlowStatus';
+import WorkFlowStatus from '../components/WorkFlowStatus.jsx';
 import EditPOModal from '../components/PieChart/Analysis_Cards/EditPOModal';
 import { useAuth } from '../context/AuthContext';
-import WorkflowSummaryCard from '../components/store/WorkflowSummaryCard';
+import ReconciliationCard from '../components/Cards/ReconciliationCard.jsx';
 
 // Converts large numbers into Crores and Lakhs
 const formatCurrency = (n) => {
@@ -193,10 +193,10 @@ const { user, logout } = useAuth();
           
             <WorkFlowStatus workCases={workCases} />
         </div>
-
-        <div className="h-full ">
-          <WorkflowSummaryCard />
+          <div className="h-full">
+          <ReconciliationCard />
         </div>
+       
       </div>
 
      
